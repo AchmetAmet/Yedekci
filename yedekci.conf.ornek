@@ -1,0 +1,47 @@
+# =============================================================================
+# Yedekçi ayar dosyası
+# İlk çalıştırmada ~/.config/yedekci/yedekci.conf konumuna kopyalanır.
+# Bu dosya bash tarafından okunur; değerleri tırnak içinde yazın.
+#
+# Aşağıdaki ortam değişkenleri bu dosyadaki değerlerin önüne geçer:
+#   YEDEKCI_AYAR          Başka bir ayar dosyası kullan
+#   YEDEKCI_YEDEK_DIZINI  Yedeklerin yazılacağı dizin
+#   YEDEKCI_KAYNAKLAR     Yedeklenecek dizinler, ":" ile ayrılmış
+#   YEDEKCI_SAKLA         Kaynak başına saklanacak yedek sayısı
+#   YEDEKCI_SIKISTIRMA    gz, xz veya bz2
+#   YEDEKCI_LOG           Log dosyası
+#   YEDEKCI_ESIK          Disk doluluk uyarı eşiği (%)
+# =============================================================================
+
+# Yedeklenecek dizinler (Bash dizisi)
+KAYNAK_DIZINLER=(
+    "$HOME/Belgeler"
+    "$HOME/Masaüstü"
+)
+
+# Yedeklerin yazılacağı dizin
+YEDEK_DIZINI="$HOME/Yedekler"
+
+# Her kaynak dizin için en fazla kaç yedek saklansın (eskiler silinir)
+SAKLANACAK_YEDEK=5
+
+# Yedek alındıktan sonra eski yedekler otomatik silinsin mi? (evet / hayir)
+OTOMATIK_TEMIZLIK="evet"
+
+# Sıkıştırma biçimi: gz (hızlı), xz (en küçük), bz2
+SIKISTIRMA="gz"
+
+# Hedef verilmezse yedekler bu dizinin altına açılır
+GERI_YUKLEME_DIZINI="$HOME/GeriYuklenen"
+
+# Raporların yazılacağı dizin
+RAPOR_DIZINI="$HOME/Yedekler/raporlar"
+
+# Log dosyası
+LOG_DOSYASI="$HOME/.local/share/yedekci/yedekci.log"
+
+# Cron zamanlaması (dakika saat gün ay haftanın-günü). Varsayılan: her gece 02:00
+CRON_ZAMANI="0 2 * * *"
+
+# Yedek diskinin doluluğu bu yüzdeyi geçerse raporda uyarı verilir
+DISK_UYARI_ESIGI=90
